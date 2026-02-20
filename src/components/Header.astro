@@ -1,0 +1,68 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const navLinks = [
+  { href: `/${lang}/`, label: t("nav.home") },
+  { href: `/${lang}/${lang === "pt" ? "sobre" : "about"}`, label: t("nav.about") },
+  { href: `/${lang}/${lang === "pt" ? "contato" : "contact"}`, label: t("nav.contact") },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-bg-primary/80 backdrop-blur-md">
+  {/* Hidden checkbox for mobile menu — must be direct child of header for peer to work */}
+  <input type="checkbox" id="mobile-menu-toggle" class="peer hidden" />
+
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <a href={`/${lang}/`} class="text-lg font-bold tracking-tight text-text-primary">
+      Urbana
+    </a>
+
+    {/* Desktop nav */}
+    <div class="hidden items-center gap-8 md:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+      <LanguageSwitcher lang={lang} />
+    </div>
+
+    {/* Hamburger label for mobile */}
+    <label
+      for="mobile-menu-toggle"
+      class="flex cursor-pointer flex-col gap-1.5 md:hidden"
+      aria-label={t("nav.menu")}
+    >
+      <span class="block h-0.5 w-6 bg-text-primary"></span>
+      <span class="block h-0.5 w-6 bg-text-primary"></span>
+      <span class="block h-0.5 w-6 bg-text-primary"></span>
+    </label>
+  </nav>
+
+  {/* Mobile dropdown — peer-checked works because this is a sibling of the checkbox */}
+  <div class="hidden peer-checked:block md:hidden border-t border-border bg-bg-primary">
+    <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 flex flex-col gap-4">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+      <LanguageSwitcher lang={lang} />
+    </div>
+  </div>
+</header>

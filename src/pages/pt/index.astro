@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import ServicesOverview from "../../components/ServicesOverview.astro";
+import CompanyOverview from "../../components/CompanyOverview.astro";
+import CallToAction from "../../components/CallToAction.astro";
+
+const lang = "pt";
+---
+
+<BaseLayout
+  title="Urbana — Soluções Digitais"
+  description="Desenvolvemos aplicativos móveis e soluções web que transformam ideias em produtos digitais de alto impacto."
+  lang={lang}
+  canonicalPath="/pt/"
+  alternatePath="/en/"
+>
+  <Hero lang={lang} />
+  <ServicesOverview lang={lang} />
+  <CompanyOverview lang={lang} />
+  <CallToAction lang={lang} />
+</BaseLayout>

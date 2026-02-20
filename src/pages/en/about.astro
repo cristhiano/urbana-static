@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const lang = "en";
+---
+
+<BaseLayout
+  title="About — Urbana"
+  description="Learn about Urbana Web Serviços Digitais LTDA — our history, mission, and values."
+  lang={lang}
+  canonicalPath="/en/about"
+  alternatePath="/pt/sobre"
+>
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h1 class="text-4xl font-bold text-text-primary sm:text-5xl">About Us</h1>
+      <p class="mt-4 text-lg text-text-secondary">
+        Learn about Urbana Web Serviços Digitais LTDA — our history, mission, and values.
+      </p>
+
+      {/* History */}
+      <div class="mt-16">
+        <h2 class="text-2xl font-bold text-text-primary">Our Story</h2>
+        <p class="mt-4 text-text-secondary leading-relaxed">
+          Urbana was born from the vision of creating digital solutions that truly impact
+          people's lives. Founded in Brazil, our company combines startup agility with
+          well-defined processes to deliver software projects with excellence.
+        </p>
+        <p class="mt-4 text-text-secondary leading-relaxed">
+          From the beginning, we have been dedicated to deeply understanding each client's needs,
+          offering customized solutions that go beyond code — we deliver real business value.
+        </p>
+      </div>
+
+      {/* Mission */}
+      <div class="mt-16">
+        <h2 class="text-2xl font-bold text-text-primary">Mission</h2>
+        <p class="mt-4 text-text-secondary leading-relaxed">
+          To develop innovative digital solutions that transform ideas into high-impact products,
+          promoting the digital transformation of businesses and entrepreneurs.
+        </p>
+      </div>
+
+      {/* Values */}
+      <div class="mt-16">
+        <h2 class="text-2xl font-bold text-text-primary">Values</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-bg-card p-6">
+            <h3 class="font-semibold text-text-primary">Quality</h3>
+            <p class="mt-2 text-sm text-text-secondary">
+              Clean code, rigorous testing, and attention to detail in every delivery.
+            </p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg-card p-6">
+            <h3 class="font-semibold text-text-primary">Transparency</h3>
+            <p class="mt-2 text-sm text-text-secondary">
+              Clear and honest communication at every stage of the project.
+            </p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg-card p-6">
+            <h3 class="font-semibold text-text-primary">Innovation</h3>
+            <p class="mt-2 text-sm text-text-secondary">
+              Constant pursuit of technologies and approaches that generate competitive advantage.
+            </p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg-card p-6">
+            <h3 class="font-semibold text-text-primary">Commitment</h3>
+            <p class="mt-2 text-sm text-text-secondary">
+              Total dedication to deadlines, goals, and the success of every project.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Legal name prominent display */}
+      <div class="mt-16 rounded-xl border border-border bg-bg-card p-8 text-center">
+        <p class="text-lg font-semibold text-text-primary">Urbana Web Serviços Digitais LTDA</p>
+        <p class="mt-2 text-sm text-text-secondary">São Paulo, SP — Brazil</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

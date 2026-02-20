@@ -1,0 +1,23 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations, useTranslatedPath, getAlternateLang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const alternateLang = getAlternateLang(lang);
+const currentPath = Astro.url.pathname;
+const switchUrl = translatePath(currentPath, alternateLang);
+---
+
+<a
+  href={switchUrl}
+  class="text-sm font-medium text-text-secondary hover:text-accent transition-colors"
+  aria-label={`Switch to ${t("lang.switch")}`}
+>
+  {t("lang.switch")}
+</a>

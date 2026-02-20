@@ -1,0 +1,24 @@
+---
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="text-3xl font-bold text-text-primary sm:text-4xl">
+        {lang === "pt" ? "Nossa Equipe" : "Our Team"}
+      </h2>
+      <p class="mt-4 text-text-secondary">
+        {lang === "pt"
+          ? "Profissionais apaixonados por tecnologia e comprometidos com a excelência em cada projeto."
+          : "Professionals passionate about technology and committed to excellence in every project."}
+      </p>
+    </div>
+  </div>
+</section>

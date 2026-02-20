@@ -1,0 +1,33 @@
+---
+import { routes, type Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const contactPath = `/${lang}/${routes[lang].contato}`;
+---
+
+<section class="relative overflow-hidden bg-bg-secondary py-20 sm:py-24">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--color-accent)_0%,_transparent_60%)] opacity-10"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6 text-center">
+    <h2 class="text-3xl font-bold text-text-primary sm:text-4xl">
+      {t("cta.title")}
+    </h2>
+    <p class="mt-4 mx-auto max-w-2xl text-text-secondary">
+      {t("cta.subtitle")}
+    </p>
+    <div class="mt-8">
+      <a
+        href={contactPath}
+        class="inline-block rounded-lg bg-accent px-8 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+      >
+        {t("cta.button")}
+      </a>
+    </div>
+  </div>
+</section>

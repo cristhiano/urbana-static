@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactInfo from "../../components/ContactInfo.astro";
+import ContactForm from "../../components/ContactForm.astro";
+
+const lang = "en";
+---
+
+<BaseLayout
+  title="Contact — Urbana"
+  description="Get in touch with Urbana Web Serviços Digitais to discuss your project."
+  lang={lang}
+  canonicalPath="/en/contact"
+  alternatePath="/pt/contato"
+>
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <h1 class="text-4xl font-bold text-text-primary sm:text-5xl">Contact</h1>
+      <p class="mt-4 text-lg text-text-secondary">
+        Get in touch to discuss your next project.
+      </p>
+
+      <div class="mt-12">
+        <ContactInfo lang={lang} />
+      </div>
+
+      <div class="mt-12">
+        <ContactForm lang={lang} />
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

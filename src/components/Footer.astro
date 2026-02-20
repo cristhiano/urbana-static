@@ -1,0 +1,63 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { href: `/${lang}/`, label: t("nav.home") },
+  { href: `/${lang}/${lang === "pt" ? "sobre" : "about"}`, label: t("nav.about") },
+  { href: `/${lang}/${lang === "pt" ? "contato" : "contact"}`, label: t("nav.contact") },
+  { href: `/${lang}/${lang === "pt" ? "privacidade" : "privacy"}`, label: t("nav.privacy") },
+];
+---
+
+<footer class="border-t border-border bg-bg-secondary">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Company info */}
+      <div>
+        <p class="text-lg font-bold text-text-primary">Urbana</p>
+        <p class="mt-2 text-sm text-text-secondary">{t("footer.company")}</p>
+      </div>
+
+      {/* Navigation */}
+      <div>
+        <p class="text-sm font-semibold text-text-primary uppercase tracking-wider">
+          {t("nav.menu")}
+        </p>
+        <nav class="mt-4 flex flex-col gap-2">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="text-sm text-text-secondary hover:text-text-primary transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      {/* Contact */}
+      <div>
+        <p class="text-sm font-semibold text-text-primary uppercase tracking-wider">
+          {t("contact.info")}
+        </p>
+        <div class="mt-4 space-y-2 text-sm text-text-secondary">
+          <p>{t("contact.hours.value")}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-border pt-8 text-center text-sm text-text-secondary">
+      <p>&copy; {year} {t("footer.company")}. {t("footer.rights")}</p>
+      <p class="mt-1">São Paulo - Brasil · CNPJ 13.263.349/0001-68</p>
+    </div>
+  </div>
+</footer>

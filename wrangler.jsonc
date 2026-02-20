@@ -1,0 +1,5 @@
+{
+  "name": "urbana",
+  "pages_build_output_dir": "./dist"
+  // Set RESEND_API_KEY via: npx wrangler pages secret put RESEND_API_KEY
+}

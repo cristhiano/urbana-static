@@ -1,0 +1,22 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div>
+  <div class="rounded-xl border border-border bg-bg-card p-6">
+    <p class="text-sm font-semibold text-text-primary uppercase tracking-wider">
+      {t("contact.hours.label")}
+    </p>
+    <p class="mt-2 text-text-secondary">
+      {t("contact.hours.value")}
+    </p>
+  </div>
+</div>
